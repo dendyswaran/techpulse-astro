@@ -169,6 +169,39 @@ export const GPU_PRESETS: GpuPreset[] = [
 
 export const AI_MODELS: AiModelRecord[] = [
   {
+    id: 'amazon-ergo-1-0',
+    name: 'Amazon Ergo (Ergo-1.0)',
+    shortName: 'Amazon Ergo',
+    provider: 'Amazon (Frontier Model Research)',
+    tier: 'open-weight',
+    license: 'Amazon Ergo Open-Weights License (free; commercial use under acceptable use policy)',
+    releaseDate: '2026-12-01',
+    architecture: 'Text-only MoE transformer: 64 layers, 256 routed ReLU² experts (top-8, sigmoid router) + 1 shared expert; GQA (64 Q / 8 KV heads) with 512-token sliding window on 3 of every 4 layers and global attention every 4th layer; always-on reasoning; MXFP4 routed experts in the default checkpoint',
+    totalParamsB: 1100,
+    activeParamsB: 55,
+    paramsLabel: '1.1T total / 55B active',
+    contextTokens: 1048576,
+    contextLabel: '1M tokens (128K max output)',
+    maxOutputTokens: 131072,
+    inputPricePer1M: 1.0,
+    cachedInputPricePer1M: 0.03,
+    outputPricePer1M: 3.0,
+    apiProviderNote: 'Amazon Bedrock via cross-Region inference only: global.amazon.ergo-1.0 ($1 / $3, cache write $1.25) or us.amazon.ergo-1.0 ($1.10 / $3.30). Standard, Flex and Batch at the same rate; 400+ output tok/s on Trainium3; Turbo mode (2,200 tok/s) in limited preview. Min 8,192 output tokens; reasoning effort "none" is rejected. Works with Codex CLI, OpenCode, Kiro and Claude Code (via LiteLLM proxy).',
+    isOpenWeight: true,
+    kvCacheGbPer1kTokensFp16: 0.066, // computed from config: 16 global-attention layers x 8 KV heads x 128 dim, BF16; sliding-window layers capped at 512 tokens
+    localCliCommand: 'docker run --gpus all --ipc=host -p 8000:8000 vllm/vllm-openai:amazon-fmr-ergo Amazon-FMR/Ergo --tensor-parallel-size 4 --enable-expert-parallel --enable-auto-tool-choice --tool-call-parser ergo --reasoning-parser ergo  # see recipes.vllm.ai for qualified presets',
+    recommendedGpu: '8× H200 or 8× B300 node, or 2× GB300 NVL4 trays (MXFP4 checkpoint is a 626 GB download)',
+    articleSlug: 'amazon-ergo-1-1t-open-weights-coding-model-bedrock',
+    summary:
+      'Amazon\'s first frontier open-weights model, built for agentic coding and professional work. Vendor-reported 74.2% on DeepSWE (behind Kimi K3.1 Pro at 77.9%), 31.5% on FrontierSWE v2 and 46.2% on Terminal-Bench 4.0; first among U.S. open-weights models on all seven coding benchmarks Amazon reports, but well behind closed frontier models on long-horizon tasks.',
+    strengths: [
+      '$1 / $3 per 1M tokens with $0.03 cached input on Bedrock, zero data retention',
+      '400+ output tokens per second on Trainium3 (vendor-reported); 14.3 min and $1.41 per internal AI SWE task',
+      'Open weights in MXFP4, MXFP8 and BF16 with day-one vLLM and SGLang support',
+    ],
+    workloads: ['Executor / Subagent for Agentic Coding', 'Enterprise Agents on AWS', 'Self-Hosted or Fine-Tuned Coding Model'],
+  },
+  {
     id: 'thinking-machines-inkling-2-mini',
     name: 'Thinking Machines Inkling 2 Mini',
     shortName: 'Inkling 2 Mini',
