@@ -169,6 +169,39 @@ export const GPU_PRESETS: GpuPreset[] = [
 
 export const AI_MODELS: AiModelRecord[] = [
   {
+    id: 'minimax-m4',
+    name: 'MiniMax M4',
+    shortName: 'MiniMax M4',
+    provider: 'MiniMax',
+    tier: 'frontier-api',
+    license: 'Proprietary API for now; MiniMax says open weights will follow after safety reviews ("within the next few weeks"); no license file published yet',
+    releaseDate: '2026-12-03',
+    architecture: 'Natively multimodal MoE (text, image and video input) with 68 attention layers using MiniMax Sparse Attention 2 (KV-sharing MQA, block-sparse attention, lookahead indexer) plus MFlashKV SSD offload of the KV cache; always-on reasoning with five effort levels (low to max)',
+    totalParamsB: 2740,
+    activeParamsB: 66,
+    paramsLabel: '2.74T total / 66B active',
+    contextTokens: 1000000,
+    contextLabel: '1M tokens (OpenRouter lists up to 524K completion tokens; Vals AI lists 262K)',
+    maxOutputTokens: 262144,
+    inputPricePer1M: 0.8,
+    cachedInputPricePer1M: 0.05,
+    outputPricePer1M: 3.1,
+    apiProviderNote: 'MiniMax Open Platform API (flat pricing across the 1M context), MiniMax Code and M Plan subscriptions; OpenRouter (minimax/minimax-m4) with MiniMax as the only, provisional provider. Reasoning cannot be disabled.',
+    isOpenWeight: false,
+    kvCacheGbPer1kTokensFp16: 0.07, // estimate: 68 layers x one shared 256-dim KV head (K+V) x 2 bytes; MSA2 sparsity and SSD offload reduce HBM use further
+    localCliCommand: '# Weights not yet released (MiniMax-AI/MiniMax-M4 on GitHub: "We will release the weights soon")',
+    recommendedGpu: 'Not self-hostable yet; MiniMax serves it on Huawei Ascend 950DT and T-Head Zhenwu M890',
+    articleSlug: 'minimax-m4-2-74t-multimodal-moe-0-80-3-10-weights-pending',
+    summary:
+      'MiniMax\'s largest model: a 2.74T-total / 66B-active multimodal MoE built around SSD-backed KV caching so it can run on Chinese accelerators. Vendor-reported 33.0 on FrontierCode-AA 2.0 and 44.0 on SWE-Marathon v1.2 (top among open models, well behind Claude Opus 5.5 at 46.9 and 72.5) and 80.0 on OSWorld v2.1; Vals AI measured 44.95% on Terminal-Bench 4.0 and 61.65% on the Vals Index.',
+    strengths: [
+      '$0.80 / $3.10 per 1M tokens with $0.05 cached input, flat across 1M context',
+      'Native image and video input; strong desktop computer use (OSWorld v2.1 80.0, vendor-reported)',
+      'Five reasoning-effort levels for per-task cost control',
+    ],
+    workloads: ['Executor / Subagent for Agentic Coding', 'Computer Use Agents', 'Finance and Document-Heavy Agents'],
+  },
+  {
     id: 'amazon-ergo-1-0',
     name: 'Amazon Ergo (Ergo-1.0)',
     shortName: 'Amazon Ergo',
