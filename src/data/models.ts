@@ -169,6 +169,39 @@ export const GPU_PRESETS: GpuPreset[] = [
 
 export const AI_MODELS: AiModelRecord[] = [
   {
+    id: 'alibaba-qwen4-35b-a3b',
+    name: 'Alibaba Qwen4-35B-A3B',
+    shortName: 'Qwen4-35B-A3B',
+    provider: 'Alibaba (Qwen)',
+    tier: 'open-weight',
+    license: 'Apache 2.0 (open weights on Hugging Face, BF16 and FP8)',
+    releaseDate: '2026-12-03',
+    architecture: 'Hybrid multimodal MoE: 40 layers as 10x (3 Gated DeltaNet linear-attention + 1 Qwen Sparse Attention, 2,048-token read budget); 256 experts, 8 routed + 1 shared; 20.5B per-layer n-gram embedding table; 2B MTP drafter head; text/image/video in, text out',
+    totalParamsB: 35,
+    activeParamsB: 3,
+    paramsLabel: '35B main / ~3B active (~57B stored incl. n-gram table and MTP)',
+    contextTokens: 1000000,
+    contextLabel: '1M tokens (native 1,048,576; QwenCloud max input 991K, output 128K / 256K with thinking)',
+    maxOutputTokens: 131072,
+    inputPricePer1M: 0.06,
+    cachedInputPricePer1M: 0.003,
+    outputPricePer1M: 0.36,
+    apiProviderNote: 'QwenCloud (model id qwen4-35b-a3b), international list price; global deployment $0.057 / $0.339. Explicit cache creation $0.075 (5 min) / $0.12 (1 h) per 1M; batch at half price. Function calling, structured output, thinking mode.',
+    isOpenWeight: true,
+    kvCacheGbPer1kTokensFp16: 0.021, // computed from config: 10 full-attention layers x 2 KV heads x 256 head_dim x K+V, BF16 (~20 KB/token); linear-attention layers keep a fixed state
+    localCliCommand: 'llama-server -hf Qwen/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp  # or vllm serve Qwen/Qwen4-35B-A3B',
+    recommendedGpu: 'Apple silicon or a GPU setup with roughly 40 GB+ free memory for Q4_K_M (~57B stored parameters; TechPulse estimate)',
+    articleSlug: 'qwen4-35b-a3b-open-weights-1m-context-3b-active',
+    summary:
+      'First open-weight Qwen4 model: about 3B active parameters, a native 1M context with a small KV cache, and day-one llama.cpp, vLLM, SGLang and MLX support. Vendor-reported 61.8 on DeepSWE v1.1 (ahead of Qwen3.8-Flash-Next) but 21.2 on Terminal Bench 4.1 and 16.1 on FrontierCode-AA 2.0 (behind it). Artificial Analysis Intelligence Index 25, top of its open-weight size class, but verbose.',
+    strengths: [
+      '$0.06 / $0.36 per 1M tokens on QwenCloud with $0.003 cache hits',
+      'Native 1M context with ~20 KB/token KV cache (10 of 40 layers keep KV)',
+      'MTP drafter: +22% generation speed on Apple M5 at 4-bit (Hugging Face measurement)',
+    ],
+    workloads: ['Executor / Subagent for Bulk Coding Edits', 'Long-Context Repo & Document Q&A', 'Local / Private Multimodal Assistant'],
+  },
+  {
     id: 'minimax-m4',
     name: 'MiniMax M4',
     shortName: 'MiniMax M4',
