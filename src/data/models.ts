@@ -169,6 +169,39 @@ export const GPU_PRESETS: GpuPreset[] = [
 
 export const AI_MODELS: AiModelRecord[] = [
   {
+    id: 'grafana-o11y-1-flash',
+    name: 'Grafana O11y-1 Flash',
+    shortName: 'O11y-1 Flash',
+    provider: 'Grafana Labs',
+    tier: 'open-weight',
+    license: 'Apache 2.0 (BF16 and FP8 weights on Hugging Face; same license as the Qwen3.8-27B base)',
+    releaseDate: '2026-12-10',
+    architecture: 'LoRA fine-tune (rank 16) of Qwen3.8-27B dense vision-language model: 64 layers, 3 Gated DeltaNet linear-attention layers per 1 full-attention layer (16 full-attention layers, 4 KV heads x 256 head_dim); vision encoder frozen; MTP head for speculative decoding',
+    totalParamsB: 27,
+    activeParamsB: 27,
+    paramsLabel: '27B Dense (28B incl. vision/MTP on Hugging Face)',
+    contextTokens: 262144,
+    contextLabel: '256K tokens (tested vLLM max-model-len 262,144; trained at 131,072)',
+    maxOutputTokens: 32768, // not published; calculator default
+    inputPricePer1M: 0,
+    cachedInputPricePer1M: 0,
+    outputPricePer1M: 0,
+    apiProviderNote: 'Self-hosted only; not in Grafana Cloud and not used by Grafana Assistant. No hosted inference provider listed on Hugging Face at launch (Grafana benchmarked it via Fireworks)',
+    isOpenWeight: true,
+    kvCacheGbPer1kTokensFp16: 0.066, // computed from config: 16 full-attention layers x 4 KV heads x 256 head_dim x K+V, BF16 (~64 KB/token); linear-attention layers keep a fixed state
+    localCliCommand: 'vllm serve grafanalabs/o11y-1-flash --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_xml --max-model-len 262144 --enable-prefix-caching',
+    recommendedGpu: 'Workstation or datacenter GPU: FP8 checkpoint is ~30.9 GB on disk before KV cache (48 GB+ class card or H100/B200); pair with the Grafana MCP server',
+    articleSlug: 'grafana-o11y-1-flash-open-weight-observability-model-gavel-1',
+    summary:
+      'Observability-specialized open-weight model trained on 11,976 synthetic Grafana Assistant agent turns to build dashboards, write PromQL/LogQL/TraceQL queries and investigate incidents through the Grafana MCP server. Vendor-reported 81.3% Pass^3 (52/64) on o11y-bench 1.1 vs 64.1% for the best published Qwen3.8-27B run (different serving providers), with IFBench and HLE unchanged from the base.',
+    strengths: [
+      'Apache 2.0 weights you can run next to a self-hosted LGTM stack; telemetry stays on your infrastructure',
+      '52/64 o11y-bench 1.1 tasks solved in all three attempts; traces 10/13 vs 5/13 for the base',
+      'Designed for the open-source Grafana MCP server with tested vLLM tool-call and reasoning parsers',
+    ],
+    workloads: ['Observability / Incident Investigation Agent', 'Dashboard & Query Drafting', 'Private Self-Hosted Tool-Use Model'],
+  },
+  {
     id: 'alibaba-qwen4-35b-a3b',
     name: 'Alibaba Qwen4-35B-A3B',
     shortName: 'Qwen4-35B-A3B',
