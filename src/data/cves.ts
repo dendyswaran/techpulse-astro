@@ -35,6 +35,38 @@ export function toCveSlug(id: string): string {
 
 export const CURATED_CVE_RECORDS: CveRecord[] = [
   {
+    id: 'CVE-2026-140097',
+    slugId: 'cve-2026-140097',
+    vendor: 'Vite (VoidZero)',
+    product: 'vite / vite-plus (npm) development server',
+    component: 'Resolver plugin virtual modules __vite-browser-external: and __vite-optional-peer-dep: (unescaped request-derived module ID); server.fs allow list and eval for new Worker / import.meta.glob',
+    shortLabel: 'Exploited Vite dev-server RCE: one unauthenticated GET to an exposed --host server reads files and runs code; attackers deploy a Havoc implant',
+    severity: 'CRITICAL',
+    cvss: '9.1 (CVSS 4.0, GitHub CNA)',
+    cwe: 'CWE-116: Improper Encoding or Escaping of Output',
+    vector: 'CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N. Crafted GET to /@id/__vite-browser-external:<payload> or /@id/__vite-optional-peer-dep:<payload> on a dev server exposed with --host / server.host (directly or via a reverse proxy).',
+    priority: 'P0: exploited in the wild (Unit 42, December 10, 2026); CISA KEV added December 11 with a December 14 federal deadline and forensic triage',
+    publishedDate: '2026-11-10',
+    affected: 'vite >=4.0.0 <6.4.6, >=7.0.0 <7.3.8, >=8.0.0 <8.1.7, >=8.2.0 <8.2.5, >=8.3.0 <8.3.7; vite-plus <1.5.1. Only dev servers exposed to the network; localhost-only servers and static production builds are not affected',
+    patched: 'vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7; vite-plus 1.5.1 (Vite 8.3.7/8.2.5 rely on Rolldown 1.2.17, 8.1.7 on Rolldown 1.1.7)',
+    articleSlug: 'vite-cve-2026-140097-exploited-dev-server-havoc-kev',
+    summary:
+      'CVE ID for GHSA-p4f5-76q4-ffq7. Unit 42 observed exploitation of public-facing Vite dev servers: execSync via injected import.meta.glob, whoami/hostname recon, curl and certutil staging of cellbudget.exe, a Rust loader that extracts Blowfish-encrypted shellcode from an embedded battery-chemistry table, and a customized Havoc Demon implant beaconing to verify.windows-upgrade[.]app/api/v1/pods (Kubernetes API lookalike) with dllhost.exe hollowing.',
+    remediationSteps: [
+      'Upgrade vite to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7 (vite-plus 1.5.1) and confirm the lockfile resolves the fixed version for framework-bundled Vite.',
+      'Remove --host / server.host and take down tunnels, proxies or firewall rules that expose dev servers; Vite lists no other workaround.',
+      'Hunt dev-server and proxy logs for /@id/__vite-browser-external: and /@id/__vite-optional-peer-dep: requests, and for whoami, curl or certutil spawned by the Node dev-server process.',
+      'Block and search for Unit 42 indicators: 185.189.160[.]75, 167.254.242[.]39, verify.windows-upgrade[.]app, cellbudget.exe SHA-256 ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0.',
+      'Treat any exposed, unpatched dev server as compromised: rebuild it and rotate every credential the dev-server user could read (cloud keys, Git tokens, .env secrets).',
+    ],
+    references: [
+      { label: 'GitHub Advisory GHSA-p4f5-76q4-ffq7', url: 'https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7' },
+      { label: 'CVE.org record CVE-2026-140097', url: 'https://www.cve.org/CVERecord?id=CVE-2026-140097' },
+      { label: 'Unit 42 threat note (December 10, 2026)', url: 'https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt' },
+      { label: 'Daily CISO — CISA KEV December 2026', url: 'https://www.dailyciso.com/kev/2026-12' },
+    ],
+  },
+  {
     id: 'CVE-2026-142748',
     slugId: 'cve-2026-142748',
     vendor: 'Microsoft',
