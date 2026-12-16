@@ -169,6 +169,39 @@ export const GPU_PRESETS: GpuPreset[] = [
 
 export const AI_MODELS: AiModelRecord[] = [
   {
+    id: 'deepseek-v4-1-flash-1214',
+    name: 'DeepSeek V4.1-Flash-1214',
+    shortName: 'DeepSeek V4.1 Flash 1214',
+    provider: 'DeepSeek',
+    tier: 'open-weight',
+    license: 'MIT (weights and code on Hugging Face and ModelScope)',
+    releaseDate: '2026-12-14',
+    architecture: 'Multimodal MoE, Causal Encoder-Decoder: 40 layers (20-layer causal encoder + 20-layer decoder whose global KV cache is projected from encoder states); 1 shared + 384 routed experts per MoE layer, 6 routed per token; 196B Engram conditional memory; CSA2 sparse attention with FP4 main KV cache; DSpark speculative decoding. 1214 adds parallel tool calls and computer use over 1017',
+    totalParamsB: 552,
+    activeParamsB: 16,
+    paramsLabel: '552B backbone + 196B Engram memory / 8B active (prefill), 16B active (decode)',
+    contextTokens: 1000000,
+    contextLabel: '1M tokens (max output 384K on the DeepSeek API)',
+    maxOutputTokens: 393216,
+    inputPricePer1M: 0.15,
+    cachedInputPricePer1M: 0.003,
+    outputPricePer1M: 0.6,
+    apiProviderNote: 'DeepSeek API model id deepseek-flash (legacy deepseek-v4-flash and deepseek-v4-flash-vision-exp also served by 1214). Off-peak list price shown; peak (01:00-04:00 and 06:00-10:00 UTC weekdays) is double: $0.30 in / $1.20 out / $0.006 cache hit. OpenAI and Anthropic format endpoints, thinking and non-thinking modes, vision, tool calls, concurrency limit 2,500.',
+    isOpenWeight: true,
+    kvCacheGbPer1kTokensFp16: 0, // no FP16 figure published; model card states only the FP4 main KV cache
+    localCliCommand: 'vllm serve deepseek-ai/DeepSeek-V4.1-Flash-1214 --trust-remote-code  # see the vLLM DeepSeek-V4.1 recipe for TP and Engram offload settings',
+    recommendedGpu: 'Datacenter only: ~511 GB checkpoint; vLLM recipe cited at ~614 GB minimum VRAM (e.g. one 8x H200 node or a GB200 NVL4 tray)',
+    articleSlug: 'deepseek-v4-1-flash-1214-computer-use-parallel-tool-calls-mit-open-weights',
+    summary:
+      'December 14 upgrade to DeepSeek\'s low-cost Flash model with parallel tool calls and desktop computer use (macOS 14+, Windows 11 x64; DSH, Codex @computer, Cua Driver). Self-reported: Terminal-Bench 4.1 61.1 (1017: 39.2), SWE-sweep 13.1 (4.9), OSWorld V2.1 83.3 on the 82-task offline subset, THU-ResearchMath 65.7; coding-agent runs in the Claude Code harness. Still trails GPT 6.2 Sol and Claude Opus 5.5 on several rows.',
+    strengths: [
+      '$0.15 / $0.60 per 1M tokens off-peak with $0.003 cache hits and a 1M context',
+      'Parallel tool calls cut wall-clock time at comparable output length vs 1017',
+      'First DeepSeek model trained for computer use; MIT weights allow commercial fine-tuning',
+    ],
+    workloads: ['Executor / Subagent for Routine Coding & Tool Calls', 'Desktop Computer-Use Agent', 'Long-Context Repo Q&A on a Budget'],
+  },
+  {
     id: 'grafana-o11y-1-flash',
     name: 'Grafana O11y-1 Flash',
     shortName: 'O11y-1 Flash',
