@@ -35,6 +35,40 @@ export function toCveSlug(id: string): string {
 
 export const CURATED_CVE_RECORDS: CveRecord[] = [
   {
+    id: 'CVE-2026-143945',
+    slugId: 'cve-2026-143945',
+    vendor: 'Node.js / V8',
+    product: 'Node.js 26.x and 27.x alpha (V8 14.6)',
+    component: 'V8 14.6 JSON.parse() parser (also reached via Request.json(), Response.json(), node:stream/consumers json(), and framework JSON body parsers)',
+    shortLabel: 'Critical V8 JSON.parse() memory corruption enabling DoS and unauthenticated RCE on Node.js 26.0.0–26.15.0',
+    severity: 'CRITICAL',
+    cvss: '9.8 (CVSS 3.0)',
+    cwe: 'CWE-787 / Memory Corruption',
+    vector: 'Remote, unauthenticated attacker sends a deeply nested, malformed JSON payload; V8 corrupts memory before throwing SyntaxError (try/catch does not mitigate).',
+    priority: 'P0 for any internet-facing or untrusted-JSON Node.js 26.x service: out-of-band critical advisory published December 17, 2026 with a reproduced RCE exploit.',
+    publishedDate: '2026-12-17',
+    affected: 'Node.js 26.0.0 through 26.15.0; Node.js 27.0.0-alpha through 27.0.0-alpha.0.3.0 (Node.js 24.x and 22.x are NOT affected)',
+    patched: 'Node.js 26.15.1; Node.js 27.0.0-alpha.0.4.0 (backports upstream V8 commit c00d450dc609 via Node.js PR #68338)',
+    articleSlug: 'nodejs-26-15-1-critical-json-parse-rce-cve-2026-143945',
+    summary:
+      'When JSON.parse() rejects certain deeply nested, malformed JSON inputs in V8 14.6 (bundled with Node.js 26), internal state is left corrupted even though a SyntaxError is thrown. Catching the error does not help. Attackers can crash any affected process, and a reproduced RCE exploit was demonstrated against an exposed Node.js 26.15.0 binary.',
+    remediationSteps: [
+      'Run node --version on hosts and inside running containers; upgrade any v26.x below 26.15.1 to 26.15.1+ (or 27.0.0-alpha.0.4.0+ for 27 alpha).',
+      'Audit Dockerfiles for FROM node:26* and rebuild with --pull --no-cache so cached layers are replaced.',
+      'Restart all long-running Node.js processes, workers, and serverless custom runtimes after upgrading.',
+    ],
+    references: [
+      {
+        label: 'Node.js Security Advisory — Node.js 26.15.1 JSON.parse vulnerability',
+        url: 'https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability',
+      },
+      {
+        label: 'JFrog Security Research — All You Need to Know About CVE-2026-143945',
+        url: 'https://research.jfrog.com/post/all-you-need-to-know-about-cve-2026-143945/',
+      },
+    ],
+  },
+  {
     id: 'CVE-2026-141110',
     slugId: 'cve-2026-141110',
     vendor: 'Citrix (Cloud Software Group)',
