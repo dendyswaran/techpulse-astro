@@ -35,6 +35,63 @@ export function toCveSlug(id: string): string {
 
 export const CURATED_CVE_RECORDS: CveRecord[] = [
   {
+    id: 'CVE-2026-138442',
+    slugId: 'cve-2026-138442',
+    vendor: 'ServiceNow',
+    product: 'ServiceNow AI Platform',
+    component: 'Script sandbox / unsafe reflection layer',
+    shortLabel: 'Unauthenticated ServiceNow AI Platform sandbox escape enables arbitrary code execution (CISA KEV)',
+    severity: 'CRITICAL',
+    cvss: '10.0 (NVD) / 9.3 (CVSS 4.0)',
+    cwe: 'CWE-470 / Use of Externally-Controlled Input to Select Classes or Code (Unsafe Reflection)',
+    vector: 'CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N — unauthenticated remote attacker bypasses script sandbox restrictions to execute arbitrary code on the instance.',
+    priority: 'P0 — Actively exploited in the wild; added to CISA KEV on Dec 22, 2026 with a Dec 25, 2026 deadline and BOD 26-04 forensic triage requirement.',
+    publishedDate: '2026-12-22',
+    affected: 'ServiceNow AI Platform releases prior to fixed patches across Yokohama (< Patch 13 HF 5a), Zurich (< Patch 10 HF 4b / P12 / P12a / P13), Australia (< Patch 5–8), and Brazil (< Patch 1–2)',
+    patched: 'Yokohama Patch 13 HF 5a; Zurich Patch 10 HF 4b, P12, P12a, P13; Australia Patch 5, 5a, 6, 7, 8; Brazil Patch 1, 2 (hosted instances already updated)',
+    articleSlug: 'cisa-kev-servicenow-cve-2026-138442-apple-mobilebackup-cve-2026-145459',
+    summary:
+      'An unsafe-reflection sandbox escape in ServiceNow AI Platform allows unauthenticated remote attackers to bypass script sandbox restrictions and run arbitrary code. ServiceNow confirmed limited exploitation prior to remediation and updated hosted instances; self-hosted and partner-managed instances must patch immediately with no workaround available.',
+    remediationSteps: [
+      'Self-hosted and partner-managed operators: upgrade immediately to the fixed patch for your release family per ServiceNow KB3241765.',
+      'Hosted ServiceNow customers: confirm the platform update landed and check for any direct compromise notification from ServiceNow.',
+      'Perform BOD 26-04 forensic triage on any instance that ran unpatched, auditing script logs, outbound connections, and admin/integration credentials.',
+    ],
+    references: [
+      { label: 'CISA Alert — Two KEV Additions (Dec 22, 2026)', url: 'https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog' },
+      { label: 'ServiceNow Security Advisory — KB3241765', url: 'https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765' },
+      { label: 'MITRE CVE Record — CVE-2026-138442', url: 'https://www.cve.org/CVERecord?id=CVE-2026-138442' },
+    ],
+  },
+  {
+    id: 'CVE-2026-145459',
+    slugId: 'cve-2026-145459',
+    vendor: 'Apple',
+    product: 'iOS and iPadOS',
+    component: 'MobileBackup SQLite database processing',
+    shortLabel: 'Apple MobileBackup SQL injection zero-day exploited in targeted attacks leads to arbitrary code execution (CISA KEV)',
+    severity: 'HIGH',
+    cvss: '7.0 (CVSS 3.1)',
+    cwe: 'CWE-89 / SQL Injection',
+    vector: 'CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H — processing a maliciously crafted SQLite database during device backup can lead to arbitrary code execution.',
+    priority: 'P0 — Actively exploited in targeted attacks; added to CISA KEV on Dec 22, 2026 with a Dec 25, 2026 deadline.',
+    publishedDate: '2026-12-21',
+    affected: 'Apple iOS and iPadOS versions prior to 27.3.1 (iPhone 11+, iPad Pro, iPad Air 4+, iPad 9+, iPad mini 6+)',
+    patched: 'iOS 27.3.1 and iPadOS 27.3.1',
+    articleSlug: 'cisa-kev-servicenow-cve-2026-138442-apple-mobilebackup-cve-2026-145459',
+    summary:
+      'Reported by Maddie Stone (OpenAI) and Bill Marczak (The Citizen Lab), this SQL injection flaw in Apple MobileBackup allows a maliciously crafted SQLite database processed during backup to achieve arbitrary code execution. Apple fixed it in iOS 27.3.1 and iPadOS 27.3.1 by restricting the folders where SQLite databases are processed during backup.',
+    remediationSteps: [
+      'Update all managed and personal iPhones and iPads to iOS 27.3.1 or iPadOS 27.3.1 immediately.',
+      'Enforce minimum OS version compliance via MDM, prioritizing executives, engineers, and high-risk personnel.',
+    ],
+    references: [
+      { label: 'Apple Security Release — HT150281', url: 'https://support.apple.com/en-us/150281' },
+      { label: 'CISA Alert — Two KEV Additions (Dec 22, 2026)', url: 'https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog' },
+      { label: 'MITRE CVE Record — CVE-2026-145459', url: 'https://www.cve.org/CVERecord?id=CVE-2026-145459' },
+    ],
+  },
+  {
     id: 'CVE-2026-150035',
     slugId: 'cve-2026-150035',
     vendor: 'Kubernetes SIGs',
