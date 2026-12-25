@@ -35,6 +35,103 @@ export function toCveSlug(id: string): string {
 
 export const CURATED_CVE_RECORDS: CveRecord[] = [
   {
+    id: 'CVE-2026-159564',
+    slugId: 'cve-2026-159564',
+    vendor: 'Argo Project',
+    product: 'Argo CD',
+    component: 'argocd-repo-server (Kustomize Helm integration)',
+    shortLabel: 'Argo CD Kustomize Helm releaseName argument injection enables repo-server RCE with read-only access',
+    severity: 'CRITICAL',
+    cvss: '9.9 (CVSS 3.1) / 9.4 (CVSS 4.0)',
+    cwe: 'CWE-88 / Improper Neutralization of Argument Delimiters in a Command (Argument Injection)',
+    vector: 'CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H — authenticated user with applications,get on a single Kustomize Application passes --post-renderer=/bin/sh via releaseName to execute commands in repo-server.',
+    priority: 'P1 — Critical CVSS 9.9 RCE on shared multi-tenant repo-server pods; patch immediately to v3.4.19, v3.5.13, or v3.6.7.',
+    publishedDate: '2026-12-24',
+    affected: 'Argo CD 2.1.0 through 2.14.21, 3.0.0–3.4.18, 3.5.0–3.5.12, and 3.6.0–3.6.6 when --enable-helm is enabled with Helm 3',
+    patched: 'Argo CD v3.4.19, v3.5.13, v3.6.7 (no patches for 2.x)',
+    articleSlug: 'argo-cd-critical-repo-server-rce-cve-2026-159564-cve-2026-159562',
+    summary:
+      'An argument injection flaw in Argo CD Kustomize Helm rendering allows any authenticated user with applications,get permission on a single Kustomize Application to inject --post-renderer=/bin/sh via releaseName through GetManifestsWithFiles, executing arbitrary shell commands inside the shared repo-server container without requiring a sync.',
+    remediationSteps: [
+      'Upgrade Argo CD immediately to v3.4.19, v3.5.13, or v3.6.7 (migrate off 2.x branches, which receive no fix).',
+      'If upgrading is delayed and Kustomize Helm integration is unused, remove --enable-helm from kustomize.buildOptions in argocd-cm.',
+      'Alternatively, replace the bundled Kustomize binary in argocd-repo-server with Kustomize v5.8.2 or later.',
+    ],
+    references: [
+      {
+        label: 'VulnCheck Advisory — CVE-2026-159564',
+        url: 'https://www.vulncheck.com/advisories/argo-cd-2.1.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-kustomize-helm-releasename',
+      },
+      {
+        label: 'NVD — CVE-2026-159564',
+        url: 'https://nvd.nist.gov/vuln/detail/cve-2026-159564',
+      },
+    ],
+  },
+  {
+    id: 'CVE-2026-159562',
+    slugId: 'cve-2026-159562',
+    vendor: 'Argo Project',
+    product: 'Argo CD',
+    component: 'argocd-repo-server & argocd-commit-server (Git symlink validation)',
+    shortLabel: 'Argo CD symlink traversal into .git directory allows persistent RCE on repo-server and commit-server',
+    severity: 'CRITICAL',
+    cvss: '9.9 (CVSS 3.1) / 9.4 (CVSS 4.0)',
+    cwe: 'CWE-59 / Improper Link Resolution Before File Access (Link Following)',
+    vector: 'CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H — committed symlink pointing into .git lets repo-server or Source Hydrator commit-server overwrite .git/HEAD and execute attacker commands on subsequent Git fetches.',
+    priority: 'P1 — Critical CVSS 9.9 RCE; unauthenticated via Git push on Helm race or Source Hydrator paths.',
+    publishedDate: '2026-12-24',
+    affected: 'Argo CD 1.8.0 through 2.14.21, 3.0.0–3.4.18, 3.5.0–3.5.12, and 3.6.0–3.6.6',
+    patched: 'Argo CD v3.4.19, v3.5.13, v3.6.7 (no patches for 1.x/2.x)',
+    articleSlug: 'argo-cd-critical-repo-server-rce-cve-2026-159564-cve-2026-159562',
+    summary:
+      'Argo CD symlink checks reject links leaving the repository root but fail to block links pointing into the clone .git directory. During inline Kustomize patching, Helm dependency marker writes, or Source Hydrator writes, the server overwrites .git files so subsequent Git fetches execute attacker-controlled commands and persist until the clone is deleted.',
+    remediationSteps: [
+      'Upgrade Argo CD immediately to v3.4.19, v3.5.13, or v3.6.7.',
+      'As an interim workaround, set safe.bareRepository = explicit in /etc/gitconfig on argocd-repo-server (and argocd-commit-server when Source Hydrator is enabled), preserving Git LFS filters.',
+      'Purge any corrupted repository clones on repo-server pods after patching, as overwritten .git directories do not self-repair.',
+    ],
+    references: [
+      {
+        label: 'VulnCheck Advisory — CVE-2026-159562',
+        url: 'https://www.vulncheck.com/advisories/argo-cd-1.8.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-symlinks-into-git',
+      },
+      {
+        label: 'NVD — CVE-2026-159562',
+        url: 'https://nvd.nist.gov/vuln/detail/cve-2026-159562',
+      },
+    ],
+  },
+  {
+    id: 'CVE-2026-159568',
+    slugId: 'cve-2026-159568',
+    vendor: 'Argo Project',
+    product: 'Argo CD',
+    component: 'API server (/api/badge status badge endpoint)',
+    shortLabel: 'Argo CD stored XSS via unescaped Application status in /api/badge endpoint',
+    severity: 'HIGH',
+    cvss: '8.7 (CVSS 3.1) / 9.3 (CVSS 4.0)',
+    cwe: 'CWE-79 / Improper Neutralization of Input During Web Page Generation (Cross-site Scripting)',
+    vector: 'Stored XSS executed on the Argo CD origin when a logged-in operator opens a crafted /api/badge URL on clusters with statusbadge.enabled set to true.',
+    priority: 'P2 — High-severity stored XSS on clusters with status badges enabled; fixed in the same v3.4.19 / v3.5.13 / v3.6.7 release wave.',
+    publishedDate: '2026-12-24',
+    affected: 'Argo CD 1.2.0 through 3.6.6 when statusbadge.enabled: "true" is configured in argocd-cm',
+    patched: 'Argo CD v3.4.19, v3.5.13, v3.6.7',
+    articleSlug: 'argo-cd-critical-repo-server-rce-cve-2026-159564-cve-2026-159562',
+    summary:
+      'When status badges are enabled in argocd-cm, a user able to create Applications can store unescaped script markup that /api/badge serves directly under the Argo CD origin, enabling session hijacking when viewed in a browser.',
+    remediationSteps: [
+      'Upgrade Argo CD to v3.4.19, v3.5.13, or v3.6.7.',
+      'Disable statusbadge.enabled in argocd-cm or block /api/badge at the ingress/load balancer until upgraded.',
+    ],
+    references: [
+      {
+        label: 'ForeThreat — Argo CD fixes CVE-2026-159564, CVE-2026-159562, and CVE-2026-159568',
+        url: 'https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/',
+      },
+    ],
+  },
+  {
     id: 'CVE-2026-138442',
     slugId: 'cve-2026-138442',
     vendor: 'ServiceNow',
